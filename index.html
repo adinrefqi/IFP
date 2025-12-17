@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sistem Jurnal IFP - Interactive Flat Panel</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=2">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="logo.png?v=2">
+</head>
+
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="logo.png?v=2" alt="Logo Sekolah" style="width: 50px; height: 50px; object-fit: contain;">
+                <div>
+                    <h2>IFP Jurnal</h2>
+                    <p style="font-size: 0.6rem; font-weight: 600; margin-top: 2px;">SMP TUNAS HIDUP HARAPAN KITA</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="input">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>Input Jurnal</span>
+                </a>
+                <a href="#" class="nav-item" data-view="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Riwayat Penggunaan</span>
+                </a>
+                <a href="#" class="nav-item" data-view="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Pengaturan</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="device-status">
+                    <div class="status-indicator online"></div>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                    <p id="currentDate">Senin, 17 Desember 2025</p>
+                </div>
+                <div class="user-profile">
+                    <span>Admin Lab</span>
+                    <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="view-dashboard" class="view active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="icon-box blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Penggunaan</h3>
+                            <h2 id="totalUsage">0</h2>
+                            <p>Kali bulan ini</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box purple">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Jam</h3>
+                            <h2 id="totalHours">0</h2>
+                            <p>Jam operasional</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-box green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Kondisi Baik</h3>
+                            <h2 id="conditionGood">100%</h2>
+                            <p>Laporan terakhir</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-section">
+                    <div class="section-header">
+                        <h3>Aktivitas Terkini</h3>
+                        <button class="btn-text" onclick="switchView('history')">Lihat Semua</button>
+                    </div>
+                    <div class="activity-list" id="recentActivity">
+                        <!-- Items will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input View -->
+            <section id="view-input" class="view">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h3><i class="fa-solid fa-file-pen"></i> Form Penggunaan IFP</h3>
+                        <p>SMP TUNAS HIDUP HARAPAN KITA</p>
+                    </div>
+
+                    <form id="journalForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nama Pengguna (Guru)</label>
+                                <input type="text" id="userName" placeholder="Nama Lengkap" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Mata Pelajaran / Kegiatan</label>
+                                <input type="text" id="subject" placeholder="Contoh: Matematika" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Kelas</label>
+                                <select id="grade" required>
+                                    <option value="">Pilih Kelas</option>
+                                    <option value="7">Kelas 7</option>
+                                    <option value="8">Kelas 8</option>
+                                    <option value="9">Kelas 9</option>
+                                    <option value="Guru">Guru</option>
+                                    <option value="Staff">Staff</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Tanggal</label>
+                                <input type="date" id="usageDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Waktu Mulai</label>
+                                <input type="time" id="startTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Waktu Selesai</label>
+                                <input type="time" id="endTime" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Kondisi Perangkat</label>
+                            <div class="radio-group">
+                                <label class="radio-card">
+                                    <input type="radio" name="condition" value="normal" checked>
+                                    <div class="card-content">
+                                        <i class="fa-solid fa-check-circle"></i>
+                                        <span>Normal</span>
+                                    </div>
+                                </label>
+                                <label class="radio-card warning">
+                                    <input type="radio" name="condition" value="kendala">
+                                    <div class="card-content">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                        <span>Ada Kendala</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Catatan Tambahan (Opsional)</label>
+                            <textarea id="notes" rows="3"
+                                placeholder="Tulis kendala atau catatan khusus jika ada..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary"
+                                onclick="document.getElementById('journalForm').reset()">Reset</button>
+                            <button type="submit" class="btn-primary">Simpan Laporan</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- History View -->
+            <section id="view-history" class="view">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Data Riwayat Lengkap</h3>
+                        <button class="btn-outline" onclick="exportToCSV()">
+                            <i class="fa-solid fa-file-export"></i> Export Excel
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Guru</th>
+                                    <th>Mapel</th>
+                                    <th>Kelas</th>
+                                    <th>Durasi</th>
+                                    <th>Kondisi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Table rows injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="view-settings" class="view">
+                <div class="form-container">
+                    <h3>Pengaturan Data</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Kelola data aplikasi Anda (Backup &
+                        Restore).</p>
+
+                    <!-- Backup Section -->
+                    <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);">
+                        <h4 style="margin-bottom: 0.5rem; font-size: 1rem;">Backup Data</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                            Unduh salinan data jurnal dalam format JSON untuk cadangan.
+                        </p>
+                        <button class="btn-primary" onclick="backupData()" style="background-color: var(--success);">
+                            <i class="fa-solid fa-download"></i> Backup Data (JSON)
+                        </button>
+                    </div>
+
+                    <!-- Restore Section -->
+                    <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);">
+                        <h4 style="margin-bottom: 0.5rem; font-size: 1rem;">Restore Data</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                            Kembalikan data dari file backup JSON. <b>Perhatian: Data saat ini akan ditimpa!</b>
+                        </p>
+                        <input type="file" id="restoreFile" accept=".json" style="margin-bottom: 1rem; width: 100%;">
+                        <button class="btn-secondary" onclick="restoreData()">
+                            <i class="fa-solid fa-upload"></i> Restore Data
+                        </button>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div>
+                        <h4 style="margin-bottom: 0.5rem; font-size: 1rem; color: var(--danger);">Zona Bahaya</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                            Hapus seluruh riwayat penggunaan secara permanen.
+                        </p>
+                        <button class="btn-danger" onclick="clearAllData()">
+                            <i class="fa-solid fa-trash"></i> Hapus Semua Data
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker Error:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>

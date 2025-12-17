@@ -1,0 +1,28 @@
+{
+    "name": "IFP Device Jurnal",
+    "short_name": "IFP Jurnal",
+    "description": "Sistem Jurnal Pencatatan Interactive Flat Panel - SMP TUNAS HIDUP HARAPAN KITA",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#2563eb",
+    "orientation": "any",
+    "icons": [
+        {
+            "src": "logo.png",
+            "sizes": "any",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "logo.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "logo.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
